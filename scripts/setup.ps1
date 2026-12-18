@@ -13,3 +13,4 @@ if (Test-Path $target) {
 
 Copy-Item "$repo\.vim" $target -Recurse -Force
 Write-Host "installed $target"
+Read-Host "Press Enter to close"

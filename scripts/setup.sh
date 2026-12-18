@@ -14,3 +14,4 @@ fi
 
 ln -sfn "$repo/.vim" "$target"
 echo "linked $target -> $repo/.vim"
+read -r -p "Press Enter to close..."
