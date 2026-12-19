@@ -1,0 +1,8 @@
+" Entry point loaded by Vim from ~/vimfiles/vimrc or ~/.vim/vimrc
+runtime options.vim
+runtime plugins.vim
+runtime keybinds.vim
+runtime colors.vim
+runtime lightline.vim
+runtime fzf.vim
+runtime lsp.vim

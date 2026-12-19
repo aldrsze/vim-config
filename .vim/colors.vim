@@ -13,6 +13,13 @@ autocmd VimEnter,Colorscheme * :hi IndentGuidesEven guibg=#3c3836 ctermbg=237
 " autocmd VimEnter,Colorscheme * :hi IndentGuidesEven guibg=#ebdbb2 ctermbg=223
 
 colorscheme gruvbox
+autocmd VimEnter,ColorScheme * :hi Normal guibg=NONE ctermbg=NONE
+autocmd VimEnter,ColorScheme * :hi SignColumn guibg=NONE ctermbg=NONE
+autocmd VimEnter,ColorScheme * :hi VertSplit guibg=NONE ctermbg=NONE
+autocmd VimEnter,ColorScheme * :hi GitGutterAdd guifg=#b8bb26 guibg=NONE ctermbg=NONE
+autocmd VimEnter,ColorScheme * :hi GitGutterChange guifg=#8ec07c guibg=NONE ctermbg=NONE
+autocmd VimEnter,ColorScheme * :hi GitGutterDelete guifg=#fb4934 guibg=NONE ctermbg=NONE
+autocmd VimEnter,ColorScheme * :hi GitGutterChangeDelete guifg=#fb4934 guibg=NONE ctermbg=NONE
 
 " --- Vim Indent Guides Configuration ---
 let g:indent_guides_enable_on_vim_startup = 1
