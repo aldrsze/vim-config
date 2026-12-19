@@ -1,10 +1,18 @@
-# Copies the vim config into place.
+# Downloads and installs the vim config into ~/vimfiles.
 # Anything it replaces is copied to <name>.bak first.
 $ErrorActionPreference = "Stop"
 
-$scripts = Split-Path -Parent $MyInvocation.MyCommand.Path
-$repo = Split-Path -Parent $scripts
 $target = "$env:USERPROFILE\vimfiles"
+$tmp = Join-Path $env:TEMP "vim-config-install"
+$zip = Join-Path $tmp "main.zip"
+
+if (Test-Path $tmp) {
+    Remove-Item $tmp -Recurse -Force
+}
+New-Item -ItemType Directory -Path $tmp | Out-Null
+
+Invoke-WebRequest -Uri "https://github.com/aldrsze/vim-config/archive/refs/heads/main.zip" -OutFile $zip
+Expand-Archive -Path $zip -DestinationPath $tmp -Force
 
 if (Test-Path $target) {
     Copy-Item $target "$target.bak" -Recurse -Force
@@ -12,6 +20,6 @@ if (Test-Path $target) {
     Write-Host "backed up $target -> $target.bak"
 }
 
-Copy-Item "$repo\.vim" $target -Recurse -Force
+Copy-Item (Join-Path $tmp "vim-config-main\.vim") $target -Recurse -Force
+Remove-Item $tmp -Recurse -Force
 Write-Host "installed $target"
-Read-Host "Press Enter to close"

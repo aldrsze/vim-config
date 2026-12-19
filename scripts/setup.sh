@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Links the vim config into $HOME.
-set -eu
+set -euo pipefail
 
-scripts="$(cd "$(dirname "$0")" && pwd)"
-repo="$(dirname "$scripts")"
 target="$HOME/.vim"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
 
-# Move real files out of the way, never delete your work.
-if [ -e "$target" ] && [ ! -L "$target" ]; then
+curl -fsSL "https://github.com/aldrsze/vim-config/archive/refs/heads/main.tar.gz" | tar -xz -C "$tmp"
+
+if [ -e "$target" ] || [ -L "$target" ]; then
+    rm -rf "$target.bak"
     mv "$target" "$target.bak"
     echo "backed up $target -> $target.bak"
 fi
 
-ln -sfn "$repo/.vim" "$target"
-echo "linked $target -> $repo/.vim"
-read -r -p "Press Enter to close..."
+cp -r "$tmp/vim-config-main/.vim" "$target"
+echo "installed $target"

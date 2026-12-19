@@ -6,13 +6,11 @@ I use both daily.
 ## Install
 
 ```bash
-git clone https://github.com/aldrsze/vim-config.git ~/vim-config
-~/vim-config/scripts/setup.sh
+curl -fsSL https://raw.githubusercontent.com/aldrsze/vim-config/main/scripts/setup.sh | bash
 ```
 
 ```powershell
-git clone https://github.com/aldrsze/vim-config.git $HOME\vim-config
-$HOME\vim-config\scripts\setup.ps1
+irm https://raw.githubusercontent.com/aldrsze/vim-config/main/scripts/setup.ps1 | iex
 ```
 
 Both are safe to run twice. Anything they replace is moved to `<name>.bak`
