@@ -4,5 +4,4 @@ runtime plugins.vim
 runtime keybinds.vim
 runtime colors.vim
 runtime lightline.vim
-runtime fzf.vim
 runtime lsp.vim

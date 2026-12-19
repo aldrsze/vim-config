@@ -53,16 +53,14 @@ let lspServers = [
       \ }
       \ ]
 
-autocmd User LspSetup call LspAddServer(lspServers)
+let s:installedServers = []
+for s:server in lspServers
+    if executable(s:server.path)
+        call add(s:installedServers, s:server)
+    endif
+endfor
 
-" Key mappings
-nnoremap gd :LspGotoDefinition<CR>
-nnoremap gr :LspShowReferences<CR>
-nnoremap K  :LspHover<CR>
-nnoremap gl :LspDiag current<CR>
-nnoremap <leader>nd :LspDiag next \| LspDiag current<CR>
-nnoremap <leader>pd :LspDiag prev \| LspDiag current<CR>
-inoremap <silent> <C-Space> <C-x><C-o>
+autocmd User LspSetup call LspAddServer(s:installedServers)
 
 " Set omnifunc for completion across your languages
 autocmd FileType c,cpp,python,javascript,html,css,cs,java,markdown setlocal omnifunc=lsp#complete
